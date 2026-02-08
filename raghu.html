@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine? 💘</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  background: linear-gradient(135deg,#ffd6e0,#fff1c1);
+  font-family:'Poppins',sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.card{
+  background:white;
+  width:90%;
+  max-width:420px;
+  padding:25px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+.title{
+  font-family:'Comic Neue',cursive;
+  font-size:2.2rem;
+  color:#ff4d6d;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  color:#555;
+  margin-bottom:15px;
+}
+
+.slider{
+  width:100%;
+  height:220px;
+  overflow:hidden;
+  border-radius:18px;
+  margin-bottom:15px;
+}
+
+.slides{
+  display:flex;
+  height:100%;
+  transition:transform 0.8s ease;
+}
+
+.slides img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  flex-shrink:0;
+}
+
+.text{
+  color:#444;
+  margin-bottom:15px;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+}
+
+button{
+  padding:10px 22px;
+  border:none;
+  border-radius:25px;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+.yes{
+  background:#ff4d6d;
+  color:white;
+}
+
+.no{
+  background:#ccc;
+}
+
+.result{
+  display:none;
+  margin-top:18px;
+  font-size:1.1rem;
+  color:#ff4d6d;
+  font-weight:600;
+}
+
+/* floating emojis */
+.emoji{
+  position:absolute;
+  bottom:-30px;
+  font-size:22px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-100vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <div class="title">Hey You 😜</div>
+  <div class="subtitle">Important question incoming…</div>
+
+  <div class="text">
+    Will you be my Valentine  
+    and tolerate my craziness forever? 🤭
+  </div>
+
+  <div class="buttons">
+    <button class="yes" onclick="sayYes()">YES 💖</button>
+    <button class="no" onclick="moveNo()">NO 😅</button>
+  </div>
+
+  <div class="result" id="result">
+    i love you so much my monkudi 
+you are my sweet sweet kajukatli
+ I want to spend every moment with you and i want you to be with me
+ love you forever ever ever and ever😍💘
+  </div>
+</div>
+
+<script>
+// slider
+const slides=document.getElementById("slides");
+let index=0;
+const total=slides.children.length;
+
+setInterval(()=>{
+  index=(index+1)%total;
+  slides.style.transform=`translateX(-${index*100}%)`;
+},2500);
+
+// yes button
+function sayYes(){
+  document.getElementById("result").style.display="block";
+  document.getElementById("music").play();
+}
+
+// no button runs away 😆
+function moveNo(){
+  const noBtn=document.querySelector(".no");
+  const x=Math.random()*200-100;
+  const y=Math.random()*200-100;
+  noBtn.style.transform=`translate(${x}px,${y}px)`;
+}
+
+// floating emojis
+setInterval(()=>{
+  const emoji=document.createElement("div");
+  emoji.className="emoji";
+  emoji.innerHTML=["❤️","😂","🥰","💖","😜"][Math.floor(Math.random()*5)];
+  emoji.style.left=Math.random()*100+"vw";
+  document.body.appendChild(emoji);
+  setTimeout(()=>emoji.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
